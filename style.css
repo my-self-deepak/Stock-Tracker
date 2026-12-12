@@ -1,0 +1,15 @@
+body{
+    margin: 0;
+    background-color: grey;
+    
+}
+
+.container{
+    background: white;
+    margin: 200px 400px ;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    min-width: 400px;
+    
+}
