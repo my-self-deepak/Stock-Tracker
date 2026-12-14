@@ -7,12 +7,28 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h3> Name : <span id="name"></span> </h3>
-        <h3> Symbol : <span id="symbol"></span> </h3>
-        <h3> Price : <span id="price"></span> </h3>
-        <h3> Time : <span id="time"></span> </h3>   
 
+    <div class="dashboard-heading">
+        <h1>Stock Tracker</h1>
+        <p>Monitor your stocks in real time</p>
+    </div>
+
+    <div class="container">
+        <div class="First-stock">
+            <h1>Stock - <span id="stock-name"></span></h1>
+            <h3> Name : <span id="name"></span> </h3>
+            <h3> Symbol : <span id="symbol"></span> </h3>
+            <h3> Price : <span id="price"></span> <span id="price-icon"> </span> </h3>
+            <h3> Time : <span id="time"></span> </h3>   
+        </div>
+
+        <div class="Second-stock">
+            <h1>Stock - <span id="stock-name-1"></span></h1>
+            <h3>Name : <span id="name-1"></span></h3>
+            <h3>Symbol : <span id="symbol-1"></span></h3>
+            <h3>price : <span id="price-1"></span> <span id="price-icon-1"> </span></h3>
+            <h3>Time : <span id="time-1"></span></h3>
+        </div>
     </div>
 
     <script src="index.js" type="module"></script>
