@@ -1,48 +1,47 @@
 import { getStockData } from './fackStockAPI.js'
 import { getStockDate_2 } from './fackStockAPI-2.js'
 
-
-    setInterval(function() {
-        const stockData = getStockData()
-        renderStock(stockData, {
-            stock_name : "stock-name",
-            name : "name",
-            symbol : "symbol",
-            price : "price",
-            time  : "time",
-            icon : "price-icon"
-        })
-        const stockData2 = getStockDate_2()
-            renderStock(stockData2, {
-                stock_name : "stock-name-1",
-                name : "name-1",
-                symbol : "symbol-1",
-                price : "price-1",
-                time  : "time-1",
-                icon : "price-icon-1"
-            })
-
-    }, 1500)
-
-    setInterval(function() {
-        const stockData = getStockDate_2()
-        renderStock(stockData, {
-            stock_name : "stock-name-1",
-            name : "name-1",
-            symbol : "symbol-1",
-            price : "price-1",
-            time  : "time-1",
-            icon : "price-icon-1"
-        })
-
-    }, 1500)
-
     const previousPrices = {
         Reliance: null,
         HDFC: null
     };
 
-    function renderStock(stock,elementIds){
+    const stock = [{
+        name : 'HDFC Bank',
+        symbol : 'HDFC',
+        apiFunction: getStockDate_2,
+        elementIds: {
+                stock_name: "stock-name-1",
+                name: "name-1",
+                symbol: "symbol-1",
+                price: "price-1",
+                time: "time-1",
+                icon: "price-icon-1"
+            }
+    },{
+        name: "Reliance Industries",
+        symbol: "Reliance",
+        apiFunction: getStockData,
+        elementIds: {
+                stock_name: "stock-name",
+                name: "name",
+                symbol: "symbol",
+                price: "price",
+                time: "time",
+                icon: "price-icon"
+            }
+    }]
+
+    setInterval(function() {
+
+        for( const item of stock) {
+            const stockData = item.apiFunction()
+            renderStock(stockData,item.elementIds, item.symbol)
+        }
+        
+    }, 1500)
+
+    function renderStock(stock,elementIds,symbol){
         const stockName = document.getElementById(elementIds.stock_name)
         const stockDisplayName = document.getElementById(elementIds.name)
         const stockDisplaySymbol = document.getElementById(elementIds.symbol)
@@ -52,7 +51,7 @@ import { getStockDate_2 } from './fackStockAPI-2.js'
 
         const { name, sym, price, time } = stock
 
-        const prevPrice = previousPrices[stock.sym];
+        const prevPrice = previousPrices[symbol];
 
         let priceDirection = null; //0
 
@@ -81,7 +80,7 @@ import { getStockDate_2 } from './fackStockAPI-2.js'
             stockDisplayPrice.innerText = price 
             stockDisplayTime.innerText = time
 
-            previousPrices[stock.sym] = Number(price);
+            previousPrices[symbol] = Number(price);
 
         
         }
